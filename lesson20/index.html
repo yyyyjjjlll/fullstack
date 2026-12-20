@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="start">start</button>
+    <button id="test">测试主线程</button>
+    <script>
+        const worker = new Worker('./worker.js')
+        let data = {}
+        const obj = {
+            name: '张三',
+            number: 0,
+            info: {
+                age: 1
+            }
+        }
+        worker.onmessage = (event) => {
+                data = event.data
+                console.log(data === obj)
+                console.log(obj.info === data.info)
+            }
+        document.querySelector("#start").onclick = () => {
+            // worker.postMessage(1000000000)
+            worker.postMessage(obj)
+            console.log('发送')
+            // worker.onmessage = (event) => {
+            //     data = event.data
+            //     console.log(data)
+            // }
+            // let sum = 0
+            // for(let i = 0; i < 10000000000; i++){
+            //     sum += i
+            // }
+        }
+        document.querySelector("#test").onclick = () => {
+            // console.log("data1"+data)
+            console.log(obj.name+obj.number+obj.info.age)
+            console.log('主线程能够响应')
+            // let sum = 0
+            // for(let i = 0; i < 10000000000000; i++){
+            //     sum += i
+            // }
+        }
+    </script>
+</body>
+</html>
